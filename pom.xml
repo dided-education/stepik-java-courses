@@ -17,6 +17,7 @@
         <jsoup.version>1.18.3</jsoup.version>
         <aeonbits.version>1.0.12</aeonbits.version>
         <jackson.version>2.18.3</jackson.version>
+        <freemarker.version>2.3.35</freemarker.version>
     </properties>
 
     <dependencyManagement>
@@ -32,6 +33,11 @@
     </dependencyManagement>
 
     <dependencies>
+        <dependency>
+            <groupId>org.freemarker</groupId>
+            <artifactId>freemarker</artifactId>
+            <version>${freemarker.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>

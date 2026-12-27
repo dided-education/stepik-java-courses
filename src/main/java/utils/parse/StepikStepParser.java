@@ -11,9 +11,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Формирует задание по программированию из данных Stepik.
- */
 public class StepikStepParser {
 
     public static void main(String[] args) throws IOException {
@@ -84,8 +81,10 @@ public class StepikStepParser {
         JsonNode block = stepNode.required("block");
         JsonNode options = block.required("options");
 
-        String topic = parseTopic(section);
-        String subTopic = parseSubTopic(section, unit, lesson);
+        int sectionPosition = section.required("position").asInt();
+        int unitPosition = unit.required("position").asInt();
+        String topic = sectionPosition + " " + section.required("title").asText();
+        String subTopic = sectionPosition + "." + unitPosition + " " + lesson.required("title").asText();
         String description = parseDescription(block);
         List<TestInfo> tests = parseTests(options);
         String codeSample = parseCodeSample(options);
@@ -93,45 +92,12 @@ public class StepikStepParser {
         return new TaskInfo(
                 topic,
                 subTopic,
+                sectionPosition,
+                unitPosition,
                 urlInfo.step(),
                 description,
                 tests,
                 codeSample
-        );
-    }
-
-    /**
-     * Формирует заголовок раздела курса.
-     *
-     * @param section данные раздела из API
-     */
-    private static String parseTopic(JsonNode section) {
-        int position = section.required("position").asInt();
-        String title = section.required("title").asText();
-
-        return position + " " + title;
-    }
-
-    /**
-     * Формирует заголовок урока с его номером внутри раздела.
-     *
-     * @param section данные раздела с его порядковым номером
-     * @param unit данные о позиции урока в разделе
-     * @param lesson данные урока с его названием
-     */
-    private static String parseSubTopic(
-            JsonNode section,
-            JsonNode unit,
-            JsonNode lesson
-    ) {
-        int sectionPosition = section.required("position").asInt();
-        int unitPosition = unit.required("position").asInt();
-        String title = lesson.required("title").asText();
-
-        return "%d.%d %s".formatted(
-                sectionPosition,
-                unitPosition,
-                title
         );
     }
 

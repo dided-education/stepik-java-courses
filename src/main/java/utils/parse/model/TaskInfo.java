@@ -7,6 +7,8 @@ import java.util.List;
  *
  * @param topic номер и название раздела курса
  * @param subTopic номер раздела, позиция урока и его название, например 1.2 Арифметика
+ * @param sectionPosition номер раздела в курсе из поля section.position
+ * @param unitPosition номер урока в разделе из поля unit.position
  * @param step порядковый номер шага в уроке, начиная с 1
  * @param description текст условия без HTML-разметки
  * @param tests открытые примеры ввода и вывода в порядке показа в задании
@@ -15,6 +17,8 @@ import java.util.List;
 public record TaskInfo(
         String topic,
         String subTopic,
+        int sectionPosition,
+        int unitPosition,
         int step,
         String description,
         List<TestInfo> tests,

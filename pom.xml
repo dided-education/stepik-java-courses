@@ -14,9 +14,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <junit.jupiter.version>5.10.2</junit.jupiter.version>
-        <jsoup.version>1.18.3</jsoup.version>
+        <jsoup.version>1.24.1</jsoup.version>
         <aeonbits.version>1.0.12</aeonbits.version>
-        <jackson.version>2.18.3</jackson.version>
+        <jackson.version>2.21.10</jackson.version>
         <freemarker.version>2.3.35</freemarker.version>
     </properties>
 

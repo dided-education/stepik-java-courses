@@ -6,17 +6,28 @@ import java.net.URI;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Извлекает параметры шага из ссылки Stepik без обращения к сети.
+ */
 public final class StepikStepUrlParser {
 
+    /** Первая группа извлекает идентификатор урока, вторая — номер шага. */
     private static final Pattern STEP_PATTERN =
             Pattern.compile("/lesson/(\\d+)/step/(\\d+)/?");
 
+    /** Находит числовой параметр unit в любой позиции строки запроса. */
     private static final Pattern UNIT_PATTERN =
             Pattern.compile("(?:^|&)unit=(\\d+)(?:&|$)");
 
+    /** Для разбора ссылок достаточно статического метода parse(String). */
     private StepikStepUrlParser() {
     }
 
+    /**
+     * Разбирает ссылку на шаг урока.
+     *
+     * @param url ссылка на шаг на домене stepik.org с параметром unit
+     */
     public static UrlInfo parse(String url) {
         URI uri = URI.create(url);
 

@@ -16,7 +16,7 @@ public class StepikStepParser {
     public static void main(String[] args) throws IOException {
         TaskInfo task = parseStepikTask(2223454, 2256591, 7);
 
-        System.out.println(task.topic());
+        System.out.println(task.module());
         System.out.println(task.subTopic());
         System.out.println(task.step());
         System.out.println(task.description());
@@ -83,14 +83,14 @@ public class StepikStepParser {
 
         int sectionPosition = section.required("position").asInt();
         int unitPosition = unit.required("position").asInt();
-        String topic = sectionPosition + " " + section.required("title").asText();
+        String module = sectionPosition + " " + section.required("title").asText();
         String subTopic = sectionPosition + "." + unitPosition + " " + lesson.required("title").asText();
         String description = parseDescription(block);
         List<TestInfo> tests = parseTests(options);
         String codeSample = parseCodeSample(options);
 
         return new TaskInfo(
-                topic,
+                module,
                 subTopic,
                 sectionPosition,
                 unitPosition,

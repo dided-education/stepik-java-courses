@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Задание по программированию и его место в курсе Stepik.
  *
- * @param topic номер и название раздела курса
+ * @param module номер и название модуля курса
  * @param subTopic номер раздела, позиция урока и его название, например 1.2 Арифметика
  * @param sectionPosition номер раздела в курсе из поля section.position
  * @param unitPosition номер урока в разделе из поля unit.position
@@ -15,7 +15,7 @@ import java.util.List;
  * @param codeSample текст стартового кода с исходным форматированием или пустая строка
  */
 public record TaskInfo(
-        String topic,
+        String module,
         String subTopic,
         int sectionPosition,
         int unitPosition,

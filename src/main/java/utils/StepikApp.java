@@ -16,7 +16,7 @@ public final class StepikApp {
     public static void main(String[] args) throws IOException {
         String stepikCourse = "oop";
         String url = """
-                https://stepik.org/lesson/2223454/step/7?unit=2256591
+                https://stepik.org/lesson/2223454/step/8?unit=2256591
                 """;
 
         TaskInfo task = StepikStepParser.parseStepikTask(url);

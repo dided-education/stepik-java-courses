@@ -22,23 +22,27 @@ public final class StepikTaskGenerator {
     }
 
     /**
-     * Создаёт файлы указанного курса относительно текущего каталога.
+     * Создаёт файлы в текущем проекте с выбранной заготовкой Main.java.
      *
      * @param stepikCourse базовый Java-пакет курса
      * @param task         данные одного задания Stepik
+     * @param useSample    true для кода из Stepik, false для заготовки со Scanner
      */
-    public static void generate(String stepikCourse, TaskInfo task) throws IOException {
-        generate(Path.of("."), stepikCourse, task);
+    public static void generate(String stepikCourse, TaskInfo task, boolean useSample) throws IOException {
+        generate(Path.of("."), stepikCourse, task, useSample);
     }
 
     /**
-     * Формирует все три файла до начала записи и проверяет, свободны ли пути.
+     * Формирует все три файла до начала записи. Если стартовый код отключён
+     * или отсутствует, Main.java получает стандартную заготовку со Scanner.
      *
      * @param root         корневой каталог Maven-проекта
      * @param stepikCourse базовый Java-пакет курса
      * @param task         данные одного задания Stepik
+     * @param useSample    использовать стартовый код из task.codeSample()
      */
-    public static void generate(Path root, String stepikCourse, TaskInfo task) throws IOException {
+    public static void generate(Path root, String stepikCourse, TaskInfo task, boolean useSample)
+            throws IOException {
         String pkg = PackageNameResolver.resolve(stepikCourse, task);
         String folder = pkg.replace('.', '/');
         Path mainDir = root.resolve("src/main/java").resolve(folder);
@@ -57,7 +61,7 @@ public final class StepikTaskGenerator {
         Map<String, Object> model = Map.of(
                 "packageName", pkg,
                 "task", task,
-                "codeSample", prepareCodeSample(task.codeSample())
+                "codeSample", useSample ? prepareCodeSample(task.codeSample()) : ""
         );
         String source = TemplateUtils.render(Template.MAIN, model);
         String tests = TemplateUtils.render(Template.SOLUTION_TEST, model);

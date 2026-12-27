@@ -29,7 +29,7 @@ public final class StepikStepUrlParser {
      * @param url ссылка на шаг на домене stepik.org с параметром unit
      */
     public static UrlInfo parse(String url) {
-        URI uri = URI.create(url);
+        URI uri = URI.create(url.strip());
 
         if (!"stepik.org".equalsIgnoreCase(uri.getHost())) {
             throw new IllegalArgumentException(

@@ -1,12 +1,11 @@
-package parse;
+package utils.parse;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
-import parse.model.TaskInfo;
-import parse.model.TestInfo;
-import parse.model.UrlInfo;
-import parse.utils.StepikApiUtils;
+import utils.parse.model.TaskInfo;
+import utils.parse.model.TestInfo;
+import utils.parse.model.UrlInfo;
 
 import java.io.IOException;
 import java.util.ArrayList;

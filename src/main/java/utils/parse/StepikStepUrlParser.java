@@ -1,6 +1,6 @@
-package parse;
+package utils.parse;
 
-import parse.model.UrlInfo;
+import utils.parse.model.UrlInfo;
 
 import java.net.URI;
 import java.util.regex.Matcher;

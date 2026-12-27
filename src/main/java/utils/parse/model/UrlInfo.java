@@ -1,4 +1,4 @@
-package parse.model;
+package utils.parse.model;
 
 /**
  * Параметры, по которым можно загрузить шаг урока на Stepik.

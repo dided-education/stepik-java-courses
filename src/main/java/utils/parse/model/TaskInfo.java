@@ -1,4 +1,4 @@
-package parse.model;
+package utils.parse.model;
 
 import java.util.List;
 

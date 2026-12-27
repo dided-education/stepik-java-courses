@@ -1,4 +1,4 @@
-package parse.model;
+package utils.parse.model;
 
 /**
  * Один пример из условия задания Stepik. Ввод и вывод могут занимать несколько строк.

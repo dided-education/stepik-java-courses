@@ -1,4 +1,4 @@
-package parse.utils;
+package utils.parse;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7,7 +7,7 @@ import org.jsoup.Jsoup;
 
 import java.io.IOException;
 
-import static config.Props.props;
+import static utils.config.Props.props;
 
 /**
  * Загружает данные из API Stepik с настройками и cookies из config.Props.

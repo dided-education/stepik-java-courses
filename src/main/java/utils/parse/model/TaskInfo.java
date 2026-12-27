@@ -10,7 +10,7 @@ import java.util.List;
  * @param step порядковый номер шага в уроке, начиная с 1
  * @param description текст условия без HTML-разметки
  * @param tests открытые примеры ввода и вывода в порядке показа в задании
- * @param codeSample исходный шаблон кода для Java 11
+ * @param codeSample текст стартового кода с исходным форматированием или пустая строка
  */
 public record TaskInfo(
         String topic,

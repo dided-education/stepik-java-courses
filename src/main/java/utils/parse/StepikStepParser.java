@@ -12,15 +12,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Формирует задание с шаблоном Java 11 по данным Stepik.
+ * Формирует задание по программированию из данных Stepik.
  */
 public class StepikStepParser {
 
-    /**
-     * Загружает пример задания и выводит его условие, примеры и шаблон кода в консоль.
-     *
-     * @param args аргументы командной строки не используются
-     */
     public static void main(String[] args) throws IOException {
         TaskInfo task = parseStepikTask(2223454, 2256591, 7);
 
@@ -180,13 +175,22 @@ public class StepikStepParser {
     }
 
     /**
-     * Извлекает стартовый код, который Stepik предлагает для Java 11.
+     * Копирует первый непустой шаблон в порядке ответа Stepik, сохраняя форматирование.
+     * Если шаблонов нет, возвращает пустую строку.
      *
      * @param options параметры задания из поля block.options
      */
     private static String parseCodeSample(JsonNode options) {
-        return options.required("code_templates")
-                .required("java11")
-                .asText();
+        JsonNode templates = options.path("code_templates");
+        if (templates.isTextual()) {
+            return templates.textValue();
+        }
+
+        for (JsonNode template : templates) {
+            if (template.isTextual() && !template.textValue().isBlank()) {
+                return template.textValue();
+            }
+        }
+        return "";
     }
 }

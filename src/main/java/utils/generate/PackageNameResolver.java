@@ -3,6 +3,7 @@ package utils.generate;
 import utils.parse.model.TaskInfo;
 
 import javax.lang.model.SourceVersion;
+import java.util.Locale;
 
 /**
  * Формирует имя пакета по позициям раздела и урока в Stepik.
@@ -13,7 +14,7 @@ public final class PackageNameResolver {
     }
 
     /**
-     * Нумерация разделов, уроков и шагов начинается с единицы.
+     * Дополняет однозначные номера нулём слева, например oop.topic01.theme02.step07.
      *
      * @param stepikCourse базовый Java-пакет курса, например oop или courses.java
      * @param task задание с позициями из API Stepik
@@ -25,9 +26,7 @@ public final class PackageNameResolver {
         if (task.sectionPosition() < 1 || task.unitPosition() < 1 || task.step() < 1) {
             throw new IllegalArgumentException("Номера раздела, урока и шага должны быть положительными");
         }
-        return stepikCourse
-                + ".topic" + task.sectionPosition()
-                + ".theme" + task.unitPosition()
-                + ".step" + task.step();
+        return String.format(Locale.ROOT, "%s.topic%02d.theme%02d.step%02d",
+                stepikCourse, task.sectionPosition(), task.unitPosition(), task.step());
     }
 }

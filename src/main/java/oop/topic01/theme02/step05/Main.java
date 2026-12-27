@@ -1,4 +1,4 @@
-package oop.topic1.theme2.step5;
+package oop.topic01.theme02.step05;
 
 import java.util.Scanner;
 

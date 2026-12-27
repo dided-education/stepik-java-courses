@@ -1,4 +1,4 @@
-package oop.topic1.theme2.step5;
+package oop.topic01.theme02.step08;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -23,7 +23,8 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1", "2")
+                Arguments.of("10 3 2", "8"),
+                Arguments.of("10 11 2", "1")
         );
     }
 }

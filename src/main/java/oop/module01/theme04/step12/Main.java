@@ -10,7 +10,7 @@ public class Main {
                 .useLocale(Locale.US);
 
         int n = scanner.nextInt();
-        String color = "";
+        String color;
         switch (n) {
             case 1:
                 color = "Red";

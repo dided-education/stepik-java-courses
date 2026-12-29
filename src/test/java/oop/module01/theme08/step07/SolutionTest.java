@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("2\n1 2\n3 4", "11")
+                Arguments.of("2\n1 2\n3 4", "11"),
+                // Размерность 1, нулевой вектор, ортогональность и разные знаки произведений.
+                Arguments.of("1\n-3\n4", "-12"),
+                Arguments.of("3\n0 0 0\n1 -2 3", "0"),
+                Arguments.of("2\n2 3\n3 -2", "0"),
+                Arguments.of("3\n-1 -2 -3\n-4 -5 -6", "32"),
+                Arguments.of("4\n1 0 -2 3\n5 7 4 -2", "-9")
         );
     }
 }

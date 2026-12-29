@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("20 21 22", "32")
+                Arguments.of("20 21 22", "32"),
+                // Каждый класс округляется отдельно, в том числе при нескольких нечётных размерах.
+                Arguments.of("1 1 1", "3"),
+                Arguments.of("2 2 2", "3"),
+                Arguments.of("1 2 2", "3"),
+                Arguments.of("2 2 3", "4"),
+                Arguments.of("3 5 4", "7"),
+                Arguments.of("5 7 9", "12")
         );
     }
 }

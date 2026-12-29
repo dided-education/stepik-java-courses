@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("38", "2")
+                Arguments.of("38", "2"),
+                // Одна цифра, переход к двум, кратное девяти и несколько итераций.
+                Arguments.of("0", "0"),
+                Arguments.of("1", "1"),
+                Arguments.of("9", "9"),
+                Arguments.of("10", "1"),
+                Arguments.of("99", "9"),
+                Arguments.of("999999999", "9"),
+                Arguments.of("1000000000", "1"),
+                Arguments.of("2147483647", "1")
         );
     }
 }

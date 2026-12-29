@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1234", "2")
+                Arguments.of("1234", "2"),
+                // Сам ноль, только нечётные или чётные цифры, нули внутри и знак числа.
+                Arguments.of("0", "1"),
+                Arguments.of("1", "0"),
+                Arguments.of("8", "1"),
+                Arguments.of("13579", "0"),
+                Arguments.of("24680", "5"),
+                Arguments.of("1002", "3"),
+                Arguments.of("-204", "3"),
+                Arguments.of("-135", "0")
         );
     }
 }

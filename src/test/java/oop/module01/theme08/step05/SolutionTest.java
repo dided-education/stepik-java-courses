@@ -23,7 +23,11 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("3", "1 2 3\n2 4 6\n3 6 9")
+                Arguments.of("3", "1 2 3\n2 4 6\n3 6 9"),
+                // Одна ячейка, первая строка с разделителем и двузначные произведения.
+                Arguments.of("1", "1"),
+                Arguments.of("2", "1 2\n2 4"),
+                Arguments.of("4", "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16")
         );
     }
 }

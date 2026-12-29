@@ -24,7 +24,15 @@ public class SolutionTest {
     static Stream<Arguments> arguments() {
         return Stream.of(
                 Arguments.of("100", "1 2 3 4 5 6 7 8 9"),
-                Arguments.of("153", "1 2 3 4 5 6 7 8 9 153")
+                Arguments.of("153", "1 2 3 4 5 6 7 8 9 153"),
+                // Границы разрядов и включение самого N, если оно является числом Армстронга.
+                Arguments.of("1", "1"),
+                Arguments.of("9", "1 2 3 4 5 6 7 8 9"),
+                Arguments.of("10", "1 2 3 4 5 6 7 8 9"),
+                Arguments.of("152", "1 2 3 4 5 6 7 8 9"),
+                Arguments.of("370", "1 2 3 4 5 6 7 8 9 153 370"),
+                Arguments.of("371", "1 2 3 4 5 6 7 8 9 153 370 371"),
+                Arguments.of("1634", "1 2 3 4 5 6 7 8 9 153 370 371 407 1634")
         );
     }
 }

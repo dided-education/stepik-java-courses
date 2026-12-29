@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("20", "3 6 9 12 18")
+                Arguments.of("20", "3 6 9 12 18"),
+                // Пустой результат, первое кратное 3 и исключение кратных 15.
+                Arguments.of("1", ""),
+                Arguments.of("2", ""),
+                Arguments.of("3", "3"),
+                Arguments.of("14", "3 6 9 12"),
+                Arguments.of("15", "3 6 9 12"),
+                Arguments.of("18", "3 6 9 12 18"),
+                Arguments.of("30", "3 6 9 12 18 21 24 27")
         );
     }
 }

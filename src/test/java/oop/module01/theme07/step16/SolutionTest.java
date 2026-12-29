@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("4\n1 1 1 1", "1 2 3 4")
+                Arguments.of("4\n1 1 1 1", "1 2 3 4"),
+                // Один элемент, нулевые приращения, смена знака и убывающие суммы.
+                Arguments.of("1\n-5", "-5"),
+                Arguments.of("3\n0 0 0", "0 0 0"),
+                Arguments.of("3\n10 20 30", "10 30 60"),
+                Arguments.of("4\n-1 -2 -3 -4", "-1 -3 -6 -10"),
+                Arguments.of("5\n3 -5 0 2 1", "3 -2 -2 0 1")
         );
     }
 }

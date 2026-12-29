@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1", "86400000")
+                Arguments.of("1", "86400000"),
+                // Ноль дней и граница переполнения int между 24 и 25 днями.
+                Arguments.of("0", "0"),
+                Arguments.of("24", "2073600000"),
+                Arguments.of("25", "2160000000"),
+                Arguments.of("365", "31536000000"),
+                Arguments.of("2147483647", "185542587100800000")
         );
     }
 }

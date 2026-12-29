@@ -25,7 +25,13 @@ public class SolutionTest {
         return Stream.of(
                 Arguments.of("6", "1 2 3 6"),
                 Arguments.of("13", "1 13"),
-                Arguments.of("20", "1 2 4 5 10 20")
+                Arguments.of("20", "1 2 4 5 10 20"),
+                // Единица, наименьшее простое число и полные квадраты без повторения корня.
+                Arguments.of("1", "1"),
+                Arguments.of("2", "1 2"),
+                Arguments.of("4", "1 2 4"),
+                Arguments.of("36", "1 2 3 4 6 9 12 18 36"),
+                Arguments.of("49", "1 7 49")
         );
     }
 }

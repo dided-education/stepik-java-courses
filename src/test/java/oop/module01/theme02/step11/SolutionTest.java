@@ -24,7 +24,14 @@ public class SolutionTest {
     static Stream<Arguments> arguments() {
         return Stream.of(
                 Arguments.of("42", "24"),
-                Arguments.of("80", "8")
+                Arguments.of("80", "8"),
+                // Оба края диапазона, одинаковые цифры и ноль в разряде единиц.
+                Arguments.of("10", "1"),
+                Arguments.of("11", "11"),
+                Arguments.of("19", "91"),
+                Arguments.of("90", "9"),
+                Arguments.of("98", "89"),
+                Arguments.of("99", "99")
         );
     }
 }

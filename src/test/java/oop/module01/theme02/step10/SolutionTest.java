@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1900", "19")
+                Arguments.of("1900", "19"),
+                // Первый год, границы веков и максимальный положительный int.
+                Arguments.of("1", "1"),
+                Arguments.of("99", "1"),
+                Arguments.of("100", "1"),
+                Arguments.of("101", "2"),
+                Arguments.of("1901", "20"),
+                Arguments.of("2000", "20"),
+                Arguments.of("2001", "21"),
+                Arguments.of("2147483647", "21474837")
         );
     }
 }

@@ -9,8 +9,8 @@ public class Main {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)
                 .useLocale(Locale.US);
 
-        int current = scanner.nextInt();
-        int total = scanner.nextInt();
+        long current = scanner.nextLong();
+        long total = scanner.nextLong();
 
         System.out.println((current * 100) / total + "%");
     }

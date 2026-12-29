@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("5.75", "5 0.75")
+                Arguments.of("5.75", "5 0.75"),
+                // Ноль, числа меньше единицы, целое значение и отрицательная дробь.
+                Arguments.of("0.0", "0 0.0"),
+                Arguments.of("0.125", "0 0.125"),
+                Arguments.of("-0.5", "0 -0.5"),
+                Arguments.of("7.0", "7 0.0"),
+                Arguments.of("-3.25", "-3 -0.25"),
+                Arguments.of("99.875", "99 0.875")
         );
     }
 }

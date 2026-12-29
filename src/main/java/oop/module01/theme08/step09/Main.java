@@ -16,11 +16,11 @@ public class Main {
             array[i] = scanner.nextInt();
         }
 
-        int k = scanner.nextInt();
+        long k = scanner.nextLong();
 
         for (int i = 0; i < n - 1; i++) {
             for (int j = i + 1; j < n; j++) {
-                if (array[i] + array[j] == k) {
+                if ((long) array[i] + array[j] == k) {
                     System.out.println(array[i] + " " + array[j]);
                     return;
                 }

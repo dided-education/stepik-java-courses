@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("5", "78")
+                Arguments.of("5", "78"),
+                // Нулевой радиус, отбрасывание дробной части и предел преобразования к int.
+                Arguments.of("0", "0"),
+                Arguments.of("1", "3"),
+                Arguments.of("2", "12"),
+                Arguments.of("3", "28"),
+                Arguments.of("26145", "2147470294"),
+                Arguments.of("26146", "2147483647")
         );
     }
 }

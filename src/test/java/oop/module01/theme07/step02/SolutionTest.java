@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("3\n1 2 3", "6")
+                Arguments.of("3\n1 2 3", "6"),
+                // Один элемент, нули, отрицательная сумма и взаимная компенсация.
+                Arguments.of("1\n0", "0"),
+                Arguments.of("1\n-7", "-7"),
+                Arguments.of("3\n0 0 0", "0"),
+                Arguments.of("4\n-1 -2 -3 -4", "-10"),
+                Arguments.of("5\n-8 3 0 2 3", "0"),
+                Arguments.of("2\n2147483647 -2147483648", "-1")
         );
     }
 }

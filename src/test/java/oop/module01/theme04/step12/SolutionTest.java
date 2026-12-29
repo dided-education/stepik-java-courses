@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1", "Red")
+                Arguments.of("1", "Red"),
+                // Остальные цвета и значения за обеими границами диапазона 1–3.
+                Arguments.of("2", "Yellow"),
+                Arguments.of("3", "Green"),
+                Arguments.of("0", "Error"),
+                Arguments.of("4", "Error"),
+                Arguments.of("-1", "Error")
         );
     }
 }

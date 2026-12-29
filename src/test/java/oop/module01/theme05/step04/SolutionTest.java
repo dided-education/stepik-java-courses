@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("0", "1")
+                Arguments.of("0", "1"),
+                // Знак, смена разряда и оба края диапазона int.
+                Arguments.of("-1", "1"),
+                Arguments.of("9", "1"),
+                Arguments.of("10", "2"),
+                Arguments.of("-99", "2"),
+                Arguments.of("-100", "3"),
+                Arguments.of("1000", "4"),
+                Arguments.of("2147483647", "10"),
+                Arguments.of("-2147483648", "10")
         );
     }
 }

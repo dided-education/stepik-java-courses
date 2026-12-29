@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("2", "Prime")
+                Arguments.of("2", "Prime"),
+                // Соседние простые и составные числа, квадрат простого и произведение разных простых.
+                Arguments.of("3", "Prime"),
+                Arguments.of("4", "Composite"),
+                Arguments.of("9", "Composite"),
+                Arguments.of("25", "Composite"),
+                Arguments.of("49", "Composite"),
+                Arguments.of("77", "Composite"),
+                Arguments.of("97", "Prime"),
+                Arguments.of("2147483647", "Prime")
         );
     }
 }

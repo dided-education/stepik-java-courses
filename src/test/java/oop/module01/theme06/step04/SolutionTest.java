@@ -23,7 +23,17 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("10", "9")
+                Arguments.of("10", "9"),
+                // При N = 1 единственный кандидат — 1. Для 18 и 19 длины равны, выбираем 18.
+                Arguments.of("1", "1"),
+                Arguments.of("2", "2"),
+                Arguments.of("3", "3"),
+                Arguments.of("4", "3"),
+                Arguments.of("18", "18"),
+                Arguments.of("19", "18"),
+                Arguments.of("26", "25"),
+                Arguments.of("27", "27"),
+                Arguments.of("100", "97")
         );
     }
 }

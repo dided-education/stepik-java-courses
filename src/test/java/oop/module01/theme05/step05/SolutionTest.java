@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1 5", "15")
+                Arguments.of("1 5", "15"),
+                // Совпадающие границы, отрицательный диапазон и переход через ноль.
+                Arguments.of("0 0", "0"),
+                Arguments.of("7 7", "7"),
+                Arguments.of("-5 -5", "-5"),
+                Arguments.of("-4 -1", "-10"),
+                Arguments.of("-3 3", "0"),
+                Arguments.of("-2 4", "7"),
+                Arguments.of("4 5", "9")
         );
     }
 }

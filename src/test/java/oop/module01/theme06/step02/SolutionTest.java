@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("300", "220 284")
+                Arguments.of("300", "220 284"),
+                // Обе границы строгие. Совершенные числа не образуют пары с собой.
+                Arguments.of("1", ""),
+                Arguments.of("29", ""),
+                Arguments.of("221", ""),
+                Arguments.of("284", ""),
+                Arguments.of("285", "220 284"),
+                Arguments.of("1210", "220 284"),
+                Arguments.of("1211", "220 284\n1184 1210")
         );
     }
 }

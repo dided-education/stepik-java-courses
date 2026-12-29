@@ -23,7 +23,12 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("A", "a")
+                Arguments.of("A", "a"),
+                // Начало, середина и конец диапазона A–Z.
+                Arguments.of("B", "b"),
+                Arguments.of("M", "m"),
+                Arguments.of("Y", "y"),
+                Arguments.of("Z", "z")
         );
     }
 }

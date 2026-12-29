@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("123", "321")
+                Arguments.of("123", "321"),
+                // Одна цифра, конечные и внутренние нули, палиндром и большое число.
+                Arguments.of("1", "1"),
+                Arguments.of("9", "9"),
+                Arguments.of("10", "1"),
+                Arguments.of("500", "5"),
+                Arguments.of("1002", "2001"),
+                Arguments.of("1221", "1221"),
+                Arguments.of("12030", "3021"),
+                Arguments.of("1000000000", "1")
         );
     }
 }

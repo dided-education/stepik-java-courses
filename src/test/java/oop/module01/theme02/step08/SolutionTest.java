@@ -24,7 +24,15 @@ public class SolutionTest {
     static Stream<Arguments> arguments() {
         return Stream.of(
                 Arguments.of("10 3 2", "8"),
-                Arguments.of("10 11 2", "1")
+                Arguments.of("10 11 2", "1"),
+                // Достижение вершины в первый день, точное деление и округление вверх.
+                Arguments.of("1 1 0", "1"),
+                Arguments.of("5 5 4", "1"),
+                Arguments.of("6 5 2", "2"),
+                Arguments.of("8 5 2", "2"),
+                Arguments.of("9 5 2", "3"),
+                Arguments.of("11 4 0", "3"),
+                Arguments.of("100 99 98", "2")
         );
     }
 }

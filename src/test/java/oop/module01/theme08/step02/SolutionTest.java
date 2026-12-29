@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("2 2\n1 5 3 4", "0 1")
+                Arguments.of("2 2\n1 5 3 4", "0 1"),
+                // Углы, отрицательные значения и первый максимум при обходе по строкам.
+                Arguments.of("1 1\n-2147483648", "0 0"),
+                Arguments.of("1 4\n1 9 0 9", "0 1"),
+                Arguments.of("3 1\n-4\n-3\n-1", "2 0"),
+                Arguments.of("2 3\n7 7 7\n7 7 7", "0 0"),
+                Arguments.of("2 3\n0 1 9\n9 2 3", "0 2"),
+                Arguments.of("3 2\n-9 -8\n-7 -6\n-5 -4", "2 1")
         );
     }
 }

@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("A", "B")
+                Arguments.of("A", "B"),
+                // Переходы из цифр и букв в знаки, соседние символы кириллицы.
+                Arguments.of("/", "0"),
+                Arguments.of("9", ":"),
+                Arguments.of("Z", "["),
+                Arguments.of("z", "{"),
+                Arguments.of("А", "Б"),
+                Arguments.of("Я", "а")
         );
     }
 }

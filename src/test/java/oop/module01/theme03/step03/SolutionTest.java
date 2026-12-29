@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("3.14", "3")
+                Arguments.of("3.14", "3"),
+                // Усечение к нулю с обеих сторон и значения за пределами int.
+                Arguments.of("0.0", "0"),
+                Arguments.of("0.999", "0"),
+                Arguments.of("-0.999", "0"),
+                Arguments.of("-1.99", "-1"),
+                Arguments.of("2.0", "2"),
+                Arguments.of("2147483648.75", "2147483648"),
+                Arguments.of("-2147483649.5", "-2147483649")
         );
     }
 }

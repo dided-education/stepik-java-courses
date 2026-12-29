@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("A", "65")
+                Arguments.of("A", "65"),
+                // Края печатного диапазона ASCII без пробелов, цифры и регистр букв.
+                Arguments.of("!", "33"),
+                Arguments.of("0", "48"),
+                Arguments.of("9", "57"),
+                Arguments.of("Z", "90"),
+                Arguments.of("a", "97"),
+                Arguments.of("z", "122"),
+                Arguments.of("~", "126")
         );
     }
 }

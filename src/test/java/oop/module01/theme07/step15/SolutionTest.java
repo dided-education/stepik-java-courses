@@ -25,7 +25,15 @@ public class SolutionTest {
         return Stream.of(
                 Arguments.of("5\n1 2 3 2 1", "YES"),
                 Arguments.of("4\n1 2 3 4", "NO"),
-                Arguments.of("4\n1 2 2 1", "YES")
+                Arguments.of("4\n1 2 2 1", "YES"),
+                // Один элемент, пары и несовпадение только внутри или только снаружи.
+                Arguments.of("1\n8", "YES"),
+                Arguments.of("2\n0 0", "YES"),
+                Arguments.of("2\n1 2", "NO"),
+                Arguments.of("4\n1 2 3 1", "NO"),
+                Arguments.of("5\n-1 0 9 0 -1", "YES"),
+                Arguments.of("5\n1 2 3 2 4", "NO"),
+                Arguments.of("5\n1 2 3 4 1", "NO")
         );
     }
 }

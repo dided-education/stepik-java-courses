@@ -14,6 +14,8 @@ public class Main {
 
         if (n == 0) {
             counter = 1;
+        } else if (n < 0) {
+            n *= -1;
         }
 
         while (n > 0) {

@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("3\n1 2 3\n4 5 6\n7 8 9", "15")
+                Arguments.of("3\n1 2 3\n4 5 6\n7 8 9", "15"),
+                // Матрица 1×1, нулевая диагональ, отрицательные элементы и ненулевые значения вне диагонали.
+                Arguments.of("1\n-4", "-4"),
+                Arguments.of("2\n0 9\n8 0", "0"),
+                Arguments.of("2\n4 20\n30 -4", "0"),
+                Arguments.of("3\n-5 2 3\n4 -2 6\n7 8 -1", "-8"),
+                Arguments.of("4\n1 0 0 0\n0 2 0 0\n0 0 3 0\n0 0 0 4", "10")
         );
     }
 }

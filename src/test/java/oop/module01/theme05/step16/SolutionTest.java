@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("123123", "YES")
+                Arguments.of("123123", "YES"),
+                // Края шестизначного диапазона и разница сумм на единицу в обе стороны.
+                Arguments.of("100000", "NO"),
+                Arguments.of("100001", "YES"),
+                Arguments.of("100002", "NO"),
+                Arguments.of("123321", "YES"),
+                Arguments.of("123005", "NO"),
+                Arguments.of("999998", "NO"),
+                Arguments.of("999999", "YES")
         );
     }
 }

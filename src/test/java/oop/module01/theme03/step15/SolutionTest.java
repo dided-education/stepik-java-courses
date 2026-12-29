@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("3 4", "5")
+                Arguments.of("3 4", "5"),
+                // Округление вниз и вверх, перестановка катетов и большие квадраты.
+                Arguments.of("1 1", "1"),
+                Arguments.of("1 2", "2"),
+                Arguments.of("2 2", "3"),
+                Arguments.of("4 3", "5"),
+                Arguments.of("5 12", "13"),
+                Arguments.of("30000 40000", "50000")
         );
     }
 }

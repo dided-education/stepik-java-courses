@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("4\n1 2 3 4", "4 3 2 1")
+                Arguments.of("4\n1 2 3 4", "4 3 2 1"),
+                // Один и два элемента, нечётная длина, повторы и палиндром.
+                Arguments.of("1\n-7", "-7"),
+                Arguments.of("2\n0 -1", "-1 0"),
+                Arguments.of("3\n3 3 3", "3 3 3"),
+                Arguments.of("5\n-2 4 4 0 7", "7 0 4 4 -2"),
+                Arguments.of("3\n1 0 1", "1 0 1")
         );
     }
 }

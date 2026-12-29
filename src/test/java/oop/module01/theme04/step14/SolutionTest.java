@@ -27,7 +27,15 @@ public class SolutionTest {
                 Arguments.of("26", "182"),
                 Arguments.of("24", "156"),
                 Arguments.of("21", "110"),
-                Arguments.of("31", "240")
+                Arguments.of("31", "240"),
+                // До первого положительного чётного, на нём и по обе стороны следующего.
+                Arguments.of("0", "0"),
+                Arguments.of("1", "0"),
+                Arguments.of("2", "2"),
+                Arguments.of("3", "2"),
+                Arguments.of("4", "6"),
+                Arguments.of("5", "6"),
+                Arguments.of("100", "2550")
         );
     }
 }

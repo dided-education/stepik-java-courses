@@ -23,7 +23,16 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("2 10", "1024")
+                Arguments.of("2 10", "1024"),
+                // Нулевая и единичная степени, знаки основания, чётность и результат типа long.
+                Arguments.of("7 0", "1"),
+                Arguments.of("-3 1", "-3"),
+                Arguments.of("0 5", "0"),
+                Arguments.of("1 100", "1"),
+                Arguments.of("-2 3", "-8"),
+                Arguments.of("-2 4", "16"),
+                Arguments.of("2 31", "2147483648"),
+                Arguments.of("2 62", "4611686018427387904")
         );
     }
 }

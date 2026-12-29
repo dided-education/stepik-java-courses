@@ -28,7 +28,14 @@ public class SolutionTest {
                 Arguments.of("-5 -2 0", "-2"),
                 Arguments.of("45 100 3 38 7 0", "100"),
                 Arguments.of("78 2 61 92 83 0", "92"),
-                Arguments.of("100 18 68 55 25 0", "100")
+                Arguments.of("100 18 68 55 25 0", "100"),
+                // Один элемент, повтор максимума, смена знака и остановка на первом нуле.
+                Arguments.of("7 0", "7"),
+                Arguments.of("-9 0", "-9"),
+                Arguments.of("-8 -12 -10 0", "-8"),
+                Arguments.of("4 -1 4 0", "4"),
+                Arguments.of("-1 2 0 99", "2"),
+                Arguments.of("-2147483648 0", "-2147483648")
         );
     }
 }

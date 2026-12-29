@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("0", "1")
+                Arguments.of("0", "1"),
+                // Единица, выход за пределы int и последний факториал, помещающийся в long.
+                Arguments.of("1", "1"),
+                Arguments.of("2", "2"),
+                Arguments.of("5", "120"),
+                Arguments.of("12", "479001600"),
+                Arguments.of("13", "6227020800"),
+                Arguments.of("20", "2432902008176640000")
         );
     }
 }

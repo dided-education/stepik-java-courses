@@ -23,7 +23,13 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1 1 1 2 2 2", "3661")
+                Arguments.of("1 1 1 2 2 2", "3661"),
+                // Одна секунда, переход через минуту и час, максимальный интервал в сутках.
+                Arguments.of("0 0 0 0 0 1", "1"),
+                Arguments.of("0 0 59 0 1 0", "1"),
+                Arguments.of("12 59 59 13 0 0", "1"),
+                Arguments.of("1 50 45 3 10 15", "4770"),
+                Arguments.of("0 0 0 23 59 59", "86399")
         );
     }
 }

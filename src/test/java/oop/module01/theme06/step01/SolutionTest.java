@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("60", "2 2 3 5")
+                Arguments.of("60", "2 2 3 5"),
+                // Наименьшее простое, степень простого и несколько различных множителей.
+                Arguments.of("2", "2"),
+                Arguments.of("3", "3"),
+                Arguments.of("8", "2 2 2"),
+                Arguments.of("49", "7 7"),
+                Arguments.of("77", "7 11"),
+                Arguments.of("97", "97"),
+                Arguments.of("360", "2 2 2 3 3 5")
         );
     }
 }

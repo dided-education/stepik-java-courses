@@ -9,7 +9,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8)
                 .useLocale(Locale.US);
 
-        int n = scanner.nextInt();
+        long n = scanner.nextLong();
         int counter = 0;
 
         if (n == 0) {

@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("50 100", "50%")
+                Arguments.of("50 100", "50%"),
+                // Начало и конец загрузки, неполный процент и большой размер файла.
+                Arguments.of("0 100", "0%"),
+                Arguments.of("1 101", "0%"),
+                Arguments.of("1 100", "1%"),
+                Arguments.of("2 3", "66%"),
+                Arguments.of("99 100", "99%"),
+                Arguments.of("1 1", "100%"),
+                Arguments.of("25000000 50000000", "50%")
         );
     }
 }

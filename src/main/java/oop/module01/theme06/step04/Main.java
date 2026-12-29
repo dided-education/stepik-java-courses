@@ -11,11 +11,11 @@ public class Main {
 
         int n = scanner.nextInt();
         long maxCountOfSteps = 0;
-        long maxValue = 0;
+        long maxValue = 1;
 
         int[] cache = new int[n + 1];
 
-        for (long i = 1; i <= n; i++) {
+        for (long i = 2; i <= n; i++) {
             long countOfSteps = countOfSteps(i, cache);
             if (countOfSteps > maxCountOfSteps) {
                 maxCountOfSteps = countOfSteps;

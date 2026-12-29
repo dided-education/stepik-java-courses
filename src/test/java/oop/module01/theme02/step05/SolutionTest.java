@@ -23,7 +23,14 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1", "2")
+                Arguments.of("1", "2"),
+                // Ноль, отрицательные числа и границы без переполнения при сдвиге на три бита.
+                Arguments.of("0", "0"),
+                Arguments.of("-1", "-2"),
+                Arguments.of("13", "26"),
+                Arguments.of("-17", "-34"),
+                Arguments.of("268435455", "536870910"),
+                Arguments.of("-268435456", "-536870912")
         );
     }
 }

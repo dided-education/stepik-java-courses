@@ -23,7 +23,11 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1", "#")
+                Arguments.of("1", "#"),
+                // Каждая строка длиннее предыдущей на один символ.
+                Arguments.of("2", "#\n##"),
+                Arguments.of("3", "#\n##\n###"),
+                Arguments.of("5", "#\n##\n###\n####\n#####")
         );
     }
 }

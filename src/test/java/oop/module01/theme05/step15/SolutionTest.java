@@ -23,7 +23,15 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("1 2 3 4 5 0", "4")
+                Arguments.of("1 2 3 4 5 0", "4"),
+                // Два элемента, убывание, отрицательные числа и повторы второго максимума.
+                Arguments.of("2 1 0", "1"),
+                Arguments.of("1 2 0", "1"),
+                Arguments.of("9 7 4 1 0", "7"),
+                Arguments.of("-3 -8 -1 0", "-3"),
+                Arguments.of("-5 8 -2 0", "-2"),
+                Arguments.of("8 2 7 7 0", "7"),
+                Arguments.of("4 1 9 3 8 0", "8")
         );
     }
 }

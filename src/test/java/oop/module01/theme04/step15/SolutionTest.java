@@ -23,7 +23,11 @@ public class SolutionTest {
 
     static Stream<Arguments> arguments() {
         return Stream.of(
-                Arguments.of("2", "**\n**")
+                Arguments.of("2", "**\n**"),
+                // Минимальная сторона, нечётный и чётный размеры.
+                Arguments.of("1", "*"),
+                Arguments.of("3", "***\n***\n***"),
+                Arguments.of("4", "****\n****\n****\n****")
         );
     }
 }

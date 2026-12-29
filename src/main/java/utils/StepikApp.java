@@ -17,7 +17,7 @@ public final class StepikApp {
         String stepikCourse = "oop";
         boolean useSample = false;
         String url = """
-                https://stepik.org/lesson/2235153/step/9?unit=2268574
+                https://stepik.org/lesson/2223273/step/2?unit=2256413
                 """;
 
         TaskInfo task = StepikStepParser.parseStepikTask(url);

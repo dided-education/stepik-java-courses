@@ -1,77 +1,94 @@
 package utils.generate;
 
+import utils.generate.template.MainTemplate;
+import utils.generate.template.TaskTemplate;
+import utils.generate.template.Template;
+import utils.generate.template.TestTemplate;
 import utils.parse.model.TaskInfo;
 
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 import static java.nio.file.StandardOpenOption.CREATE_NEW;
 
 /**
- * Создаёт Main.java, SolutionTest.java и Task.md для одного задания Stepik.
- * Существующие файлы остаются без изменений.
+ * Генерирует файлы одного задания Stepik по отдельности.
+ * Каждый вызов создаёт только запрошенный файл и сохраняет существующие файлы.
  */
 public final class StepikTaskGenerator {
 
-    private StepikTaskGenerator() {
+    private final Path root;
+    private final String packageName;
+    private final TaskInfo task;
+
+    /**
+     * Создаёт генератор для текущего каталога.
+     *
+     * @param stepikCourse базовый Java-пакет курса
+     * @param task данные задания
+     */
+    public StepikTaskGenerator(String stepikCourse, TaskInfo task) {
+        this(Path.of("."), stepikCourse, task);
     }
 
     /**
-     * Создаёт файлы в текущем проекте с выбранной заготовкой Main.java.
+     * Создаёт генератор для указанного проекта.
      *
+     * @param root корневой каталог Maven-проекта
      * @param stepikCourse базовый Java-пакет курса
-     * @param task         данные одного задания Stepik
-     * @param useSample    true для кода из Stepik, false для заготовки со Scanner
+     * @param task данные задания
      */
-    public static void generate(String stepikCourse, TaskInfo task, boolean useSample) throws IOException {
-        generate(Path.of("."), stepikCourse, task, useSample);
+    public StepikTaskGenerator(Path root, String stepikCourse, TaskInfo task) {
+        this.root = root;
+        this.packageName = PackageNameResolver.resolve(stepikCourse, task);
+        this.task = task;
     }
 
     /**
-     * Формирует все три файла до начала записи. Если стартовый код отключён
-     * или отсутствует, Main.java получает стандартную заготовку со Scanner.
+     * Создаёт Main.java и возвращает путь к нему.
      *
-     * @param root         корневой каталог Maven-проекта
-     * @param stepikCourse базовый Java-пакет курса
-     * @param task         данные одного задания Stepik
-     * @param useSample    использовать стартовый код из task.codeSample()
+     * @param template шаблон основного класса
+     * @param useSample использовать стартовый код Stepik, если он есть
      */
-    public static void generate(Path root, String stepikCourse, TaskInfo task, boolean useSample)
-            throws IOException {
-        String pkg = PackageNameResolver.resolve(stepikCourse, task);
-        String folder = pkg.replace('.', '/');
-        Path mainDir = root.resolve("src/main/java").resolve(folder);
-        Path testDir = root.resolve("src/test/java").resolve(folder);
+    public Path generateMain(MainTemplate template, boolean useSample) throws IOException {
+        return write(template, useSample ? prepareCodeSample(task.codeSample()) : "");
+    }
 
-        Path main = mainDir.resolve("Main.java");
-        Path test = testDir.resolve("SolutionTest.java");
-        Path markdown = mainDir.resolve("Task.md");
+    /**
+     * Создаёт SolutionTest.java по примерам из задания и возвращает путь к нему.
+     *
+     * @param template шаблон тестового класса
+     */
+    public Path generateTest(TestTemplate template) throws IOException {
+        return write(template, "");
+    }
 
-        for (Path file : List.of(main, test, markdown)) {
-            if (Files.exists(file)) {
-                throw new FileAlreadyExistsException(file.toString());
-            }
+    /**
+     * Создаёт Task.md с условием и примерами и возвращает путь к нему.
+     *
+     * @param template шаблон описания задания
+     */
+    public Path generateTaskMd(TaskTemplate template) throws IOException {
+        return write(template, "");
+    }
+
+    private Path write(Template template, String codeSample) throws IOException {
+        Path file = template.outputPath(root, packageName);
+        if (Files.exists(file)) {
+            throw new FileAlreadyExistsException(file.toString());
         }
 
-        Map<String, Object> model = Map.of(
-                "packageName", pkg,
+        String content = TemplateUtils.render(template, Map.of(
+                "packageName", packageName,
                 "task", task,
-                "codeSample", useSample ? prepareCodeSample(task.codeSample()) : ""
-        );
-        String source = TemplateUtils.render(Template.MAIN, model);
-        String tests = TemplateUtils.render(Template.SOLUTION_TEST, model);
-        String description = TemplateUtils.render(Template.TASK, model);
-
-        Files.createDirectories(mainDir);
-        Files.createDirectories(testDir);
-        Files.writeString(main, source, CREATE_NEW);
-        Files.writeString(test, tests, CREATE_NEW);
-        Files.writeString(markdown, description, CREATE_NEW);
+                "codeSample", codeSample
+        ));
+        Files.createDirectories(file.getParent());
+        return Files.writeString(file, content, CREATE_NEW);
     }
 
     /**
@@ -79,7 +96,7 @@ public final class StepikTaskGenerator {
      *
      * @param sample стартовый код из Stepik
      */
-    private static String prepareCodeSample(String sample) {
+    private String prepareCodeSample(String sample) {
         if (sample == null || sample.isBlank()) {
             return "";
         }

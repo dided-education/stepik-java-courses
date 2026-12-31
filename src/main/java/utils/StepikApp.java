@@ -1,7 +1,9 @@
 package utils;
 
-import utils.generate.PackageNameResolver;
 import utils.generate.StepikTaskGenerator;
+import utils.generate.template.MainTemplate;
+import utils.generate.template.TaskTemplate;
+import utils.generate.template.TestTemplate;
 import utils.parse.StepikStepParser;
 import utils.parse.model.TaskInfo;
 
@@ -17,13 +19,14 @@ public final class StepikApp {
         String stepikCourse = "oop";
         boolean useSample = false;
         String url = """
-                https://stepik.org/lesson/2223273/step/2?unit=2256413
+                https://stepik.org/lesson/2312382/step/2?unit=2347232
                 """;
 
-        TaskInfo task = StepikStepParser.parseStepikTask(url);
-        StepikTaskGenerator.generate(stepikCourse, task, useSample);
+        TaskInfo taskInfo = StepikStepParser.parseStepikTask(url);
+        StepikTaskGenerator generator = new StepikTaskGenerator(stepikCourse, taskInfo);
 
-        System.out.println("Пакет: " + PackageNameResolver.resolve(stepikCourse, task));
-        System.out.println("Созданы Main.java, SolutionTest.java и Task.md");
+        System.out.println("Создан файл " + generator.generateMain(MainTemplate.SCANNER, useSample));
+        System.out.println("Создан файл " + generator.generateTest(TestTemplate.SOLUTION));
+        System.out.println("Создан файл " + generator.generateTaskMd(TaskTemplate.MARKDOWN));
     }
 }

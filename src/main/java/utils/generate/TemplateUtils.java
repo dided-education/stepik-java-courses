@@ -4,6 +4,7 @@ import freemarker.core.InvalidReferenceException;
 import freemarker.template.Configuration;
 import freemarker.template.TemplateException;
 import freemarker.template.TemplateExceptionHandler;
+import utils.generate.template.Template;
 
 import java.io.IOException;
 import java.io.StringWriter;
@@ -35,16 +36,17 @@ public final class TemplateUtils {
      * @param variables переменные, доступные в шаблоне
      */
     public static String render(Template template, Map<String, ?> variables) throws IOException {
+        String templateName = template.templateName();
         StringWriter writer = new StringWriter();
         try {
-            CONFIG.getTemplate(template.fileName()).process(variables, writer);
+            CONFIG.getTemplate(templateName).process(variables, writer);
             return writer.toString();
         } catch (InvalidReferenceException e) {
             throw new IllegalArgumentException(
-                    "Не задана переменная " + e.getBlamedExpressionString() + " в шаблоне " + template.fileName(), e
+                    "Не задана переменная " + e.getBlamedExpressionString() + " в шаблоне " + templateName, e
             );
         } catch (TemplateException e) {
-            throw new IOException("Ошибка обработки шаблона " + template.fileName(), e);
+            throw new IOException("Ошибка обработки шаблона " + templateName, e);
         }
     }
 }

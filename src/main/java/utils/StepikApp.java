@@ -19,13 +19,13 @@ public final class StepikApp {
         String stepikCourse = "oop";
         boolean useSample = false;
         String url = """
-                https://stepik.org/lesson/2312382/step/2?unit=2347232
+                https://stepik.org/lesson/2312382/step/13?unit=2347232
                 """;
 
         TaskInfo taskInfo = StepikStepParser.parseStepikTask(url);
         StepikTaskGenerator generator = new StepikTaskGenerator(stepikCourse, taskInfo);
 
-        System.out.println("Создан файл " + generator.generateMain(MainTemplate.SCANNER, useSample));
+        System.out.println("Создан файл " + generator.generateMain(MainTemplate.SCANNER_REGEX, useSample));
         System.out.println("Создан файл " + generator.generateTest(TestTemplate.SOLUTION));
         System.out.println("Создан файл " + generator.generateTaskMd(TaskTemplate.MARKDOWN));
     }
